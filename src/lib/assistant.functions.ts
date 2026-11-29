@@ -26,41 +26,88 @@ export const askAssistant = createServerFn({ method: "POST" })
     }
 
     const ollamaUrl = process.env["OLLAMA_URL"] ?? "http://127.0.0.1:11434";
-    const model = process.env["OLLAMA_MODEL"] ?? "mistral:7b";
+    const ollamaModel = process.env["OLLAMA_MODEL"] ?? "mistral:7b";
+    const mistralApiKey = process.env["MISTRAL_API_KEY"];
+    const mistralModel = process.env["MISTRAL_MODEL"] ?? "mistral-small-latest";
 
     try {
       const { SYSTEM } = await import("./assistant.server");
-      const response = await fetch(`${ollamaUrl.replace(/\/$/, "")}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model,
-          stream: false,
-          messages: [
-            { role: "system", content: `${SYSTEM}\nVisitor locale: ${data.locale}` },
-            ...data.messages,
-          ],
-          options: { temperature: 0.3, num_predict: 400 },
-        }),
-      });
 
-      if (!response.ok) {
-        const detail = await response.text();
-        console.error("Ollama request failed", response.status, detail);
-        return { reply: null, error: "assistant_unavailable" as string | null };
+      if (mistralApiKey) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 30_000);
+
+        try {
+          const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${mistralApiKey}`,
+              "Content-Type": "application/json",
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              model: mistralModel,
+              messages: [
+                { role: "system", content: `${SYSTEM}\nVisitor locale: ${data.locale}` },
+                ...data.messages,
+              ],
+              temperature: 0.3,
+              max_tokens: 400,
+            }),
+          });
+
+          if (response.ok) {
+            const result = (await response.json()) as {
+              choices?: Array<{ message?: { content?: string } }>;
+            };
+            const reply = result.choices?.[0]?.message?.content?.trim();
+            if (reply) return { reply, error: null as string | null };
+          } else {
+            const detail = await response.text();
+            console.error("Mistral request failed", response.status, detail);
+          }
+        } catch (error) {
+          console.error("Mistral connection failed", error);
+        } finally {
+          clearTimeout(timeout);
+        }
       }
 
-      const result = (await response.json()) as {
-        message?: { content?: string };
-      };
-      const reply = result.message?.content?.trim();
+      const ollamaController = new AbortController();
+      const ollamaTimeout = setTimeout(() => ollamaController.abort(), 30_000);
 
-      return {
-        reply: reply || null,
-        error: reply ? (null as string | null) : ("assistant_unavailable" as string | null),
-      };
+      try {
+        const response = await fetch(`${ollamaUrl.replace(/\/$/, "")}/api/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: ollamaController.signal,
+          body: JSON.stringify({
+            model: ollamaModel,
+            stream: false,
+            messages: [
+              { role: "system", content: `${SYSTEM}\nVisitor locale: ${data.locale}` },
+              ...data.messages,
+            ],
+            options: { temperature: 0.3, num_predict: 400 },
+          }),
+        });
+
+        if (response.ok) {
+          const result = (await response.json()) as {
+            message?: { content?: string };
+          };
+          const reply = result.message?.content?.trim();
+          if (reply) return { reply, error: null as string | null };
+        }
+      } catch (error) {
+        console.error("Ollama connection failed", error);
+      } finally {
+        clearTimeout(ollamaTimeout);
+      }
+
+      return { reply: null, error: "assistant_unavailable" as string | null };
     } catch (error) {
-      console.error("Ollama connection failed", error);
+      console.error("Assistant server failed", error);
       return { reply: null, error: "assistant_unavailable" as string | null };
     }
   });

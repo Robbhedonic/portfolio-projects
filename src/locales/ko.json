@@ -33,7 +33,6 @@
   "home": {
     "title": "안녕하세요, Roberto Carcamo입니다",
     "subtitle": "풀스택 개발자",
-    "intro": "동적인 환경에서 제 기술을 발휘하고 계속 배울 기회를 찾고 있는 동기 부여된 전문가입니다.",
     "contactMe": "연락하기",
     "cityIllustration": "도시 일러스트 — 꿈의 세계",
     "openInNewTab": "새 탭에서 열기"
@@ -67,12 +66,20 @@
     "business": {
       "title": "비즈니스 관리",
       "summary": "전략, 영업 및 재무 분석 컨설팅.",
-      "details": ["마케팅 및 영업", "성장 전략 컨설팅", "재무 계획 및 분석"]
+      "details": [
+        "마케팅 및 영업",
+        "성장 전략 컨설팅",
+        "재무 계획 및 분석"
+      ]
     },
     "design": {
       "title": "디자인 및 브랜드",
       "summary": "브랜드 전략 및 시각적 아이덴티티.",
-      "details": ["브랜드 전략", "브랜드 가이드라인", "시각적 아이덴티티"]
+      "details": [
+        "브랜드 전략",
+        "브랜드 가이드라인",
+        "시각적 아이덴티티"
+      ]
     }
   },
   "contact": {
@@ -91,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — 프론트엔드 개발자",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "All rights reserved"
   },
   "qualification": {

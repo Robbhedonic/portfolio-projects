@@ -33,7 +33,6 @@
   "home": {
     "title": "Hai, saya Roberto Carcamo",
     "subtitle": "Pengembang Fullstack",
-    "intro": "Saya profesional yang termotivasi yang mencari kesempatan untuk menerapkan keahlian saya dan terus belajar di lingkungan yang dinamis.",
     "contactMe": "Hubungi Saya",
     "cityIllustration": "Ilustrasi Kota — Negeri Impian",
     "openInNewTab": "Buka di tab baru"
@@ -76,7 +75,11 @@
     "design": {
       "title": "Desain & Merek",
       "summary": "Strategi merek dan identitas visual.",
-      "details": ["Strategi merek", "Pedoman merek", "Identitas visual"]
+      "details": [
+        "Strategi merek",
+        "Pedoman merek",
+        "Identitas visual"
+      ]
     }
   },
   "contact": {
@@ -95,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Pengembang Frontend",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Hak cipta dilindungi"
   },
   "qualification": {

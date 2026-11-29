@@ -33,7 +33,6 @@
   "home": {
     "title": "こんにちは、Roberto Carcamoです",
     "subtitle": "フルスタック開発者",
-    "intro": "スキルを活かし、ダイナミックな環境で学び続ける機会を求める意欲的なプロフェッショナルです。",
     "contactMe": "お問い合わせ",
     "cityIllustration": "都市イラスト — 夢の世界",
     "openInNewTab": "新しいタブで開く"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — フロントエンド開発者",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "All rights reserved"
   },
   "qualification": {

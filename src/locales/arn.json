@@ -33,7 +33,6 @@
   "home": {
     "title": "Mari mari, iñche Roberto Carcamo",
     "subtitle": "Fullstack weñamkantufe",
-    "intro": "Iñche niwkülelu kellufe tañi kimel nütramkawiñmael ka piamel kimeltun mu. Kake dungu mew tañi norüm wüñoam ta inan.",
     "contactMe": "Nütramkawün iñche",
     "cityIllustration": "Wariache ñi nütram — Pewma mülen",
     "openInNewTab": "Wüño we trokiñ mew eluael"
@@ -76,7 +75,11 @@
     "design": {
       "title": "Adkintun ka marka",
       "summary": "Marka nütram ka adkintun norüm.",
-      "details": ["Marka nütram", "Marka chillka", "Adkintun norüm"]
+      "details": [
+        "Marka nütram",
+        "Marka chillka",
+        "Adkintun norüm"
+      ]
     }
   },
   "contact": {
@@ -95,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend weñamkantufe",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Kom norüm küdawel"
   },
   "qualification": {

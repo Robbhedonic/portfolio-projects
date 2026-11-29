@@ -33,7 +33,6 @@
   "home": {
     "title": "مرحباً، أنا Roberto Carcamo",
     "subtitle": "مطور Fullstack",
-    "intro": "أنا محترف طموح أبحث عن فرصة لتطبيق مهاراتي والاستمرار في التعلم في بيئة ديناميكية.",
     "contactMe": "اتصل بي",
     "cityIllustration": "رسم المدينة — عالم الأحلام",
     "openInNewTab": "فتح في نافذة جديدة"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — مطور واجهات",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "جميع الحقوق محفوظة"
   },
   "qualification": {

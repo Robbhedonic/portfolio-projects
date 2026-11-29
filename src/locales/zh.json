@@ -33,7 +33,6 @@
   "home": {
     "title": "你好，我是 Roberto Carcamo",
     "subtitle": "全栈开发者",
-    "intro": "我是一名积极进取的专业人士，正在寻找机会运用我的技能并在充满活力的环境中继续学习。",
     "contactMe": "联系我",
     "cityIllustration": "城市插画 — 梦想之境",
     "openInNewTab": "在新标签页中打开"
@@ -58,17 +57,29 @@
     "fullstack": {
       "title": "全栈开发者",
       "summary": "完整的网络开发、界面与用户体验。",
-      "details": ["用户界面开发", "网页与应用程序开发", "用户体验优化"]
+      "details": [
+        "用户界面开发",
+        "网页与应用程序开发",
+        "用户体验优化"
+      ]
     },
     "business": {
       "title": "企业管理与行政",
       "summary": "战略、销售与财务分析咨询。",
-      "details": ["市场营销与销售", "增长战略咨询", "财务规划与分析"]
+      "details": [
+        "市场营销与销售",
+        "增长战略咨询",
+        "财务规划与分析"
+      ]
     },
     "design": {
       "title": "设计与品牌",
       "summary": "品牌策略与视觉识别。",
-      "details": ["品牌策略", "品牌手册", "视觉识别"]
+      "details": [
+        "品牌策略",
+        "品牌手册",
+        "视觉识别"
+      ]
     }
   },
   "contact": {
@@ -87,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — 前端开发者",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "版权所有"
   },
   "qualification": {

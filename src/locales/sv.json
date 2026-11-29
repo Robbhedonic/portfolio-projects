@@ -33,7 +33,6 @@
   "home": {
     "title": "Hej, jag är Roberto Cárcamo",
     "subtitle": "Fullstack-utvecklare",
-    "intro": "Jag är en motiverad yrkesperson som söker en möjlighet att tillämpa mina färdigheter och fortsätta lära mig i en dynamisk miljö.",
     "contactMe": "Kontakta mig",
     "cityIllustration": "Stadsillustration — Drömmar",
     "openInNewTab": "Öppna i ny flik"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend-utvecklare",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Alla rättigheter förbehållna"
   },
   "qualification": {

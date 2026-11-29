@@ -33,7 +33,6 @@
   "home": {
     "title": "Привіт, я Роберто Каркамо",
     "subtitle": "Фулстек-розробник",
-    "intro": "Мотивований фахівець, який шукає можливість застосувати свої навички та продовжувати вчитися в динамічному середовищі.",
     "contactMe": "Зв'язатися",
     "cityIllustration": "Ілюстрація міста — Світ мрій",
     "openInNewTab": "Відкрити в новій вкладці"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Фронтенд-розробник",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Усі права захищені"
   },
   "qualification": {

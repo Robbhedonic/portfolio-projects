@@ -50,11 +50,12 @@
   },
   "home": {
     "title": "Hi, I am Roberto Carcamo",
-    "subtitle": "Fullstack Developer",
-    "intro": "I'm a motivated worker currently seeking an opportunity to apply my skills and continue learning in a dynamic environment.",
+    "subtitle": "Full-Stack & Cloud Developer",
+    "intro": "Full-Stack and Cloud Developer with a strong open-source mindset, building scalable, secure and cost-efficient software. I deliver complete solutions, from React and Vue interfaces to .NET and Node.js APIs on AWS and Kubernetes, and evaluate every system through risk, cost and business value, backed by a degree in Business Administration Engineering.",
     "contactMe": "Contact Me",
     "cityIllustration": "City Illustration — Dreams State",
-    "openInNewTab": "Open in new tab"
+    "openInNewTab": "Open in new tab",
+    "badge": "Full-Stack · Cloud · Finance"
   },
   "about": {
     "title": "About Me",
@@ -68,7 +69,7 @@
     "curriculumVitae": "Curriculum Vitae",
     "downloadCv": "Download CV",
     "close": "Close",
-    "fullProfile": "I am a Fullstack Developer with a diverse skill set, actively seeking a work opportunity.\n\nI am deeply passionate about culture, art, and innovation.\n\nAs a self-taught software developer, I have gained practical experience by building and maintaining real-world applications, such as a portfolio website and various client projects. Over the past months, I have strengthened my skills in fullstack development, focusing on Vue.js, Node.js, and modern web technologies.\n\nI continuously expand my knowledge through hands-on coding, online courses, and personal challenges. My goal is to keep growing as a developer and contribute to impactful, innovative projects."
+    "fullProfile": "Junior Full-Stack & Cloud Developer with a BSc in Business Administration (Finance & Economics). Experienced in React, Vue.js, TypeScript, Node.js, C#/ASP.NET Core, Java/Spring Boot, REST APIs, PostgreSQL, AWS, Docker, Kubernetes (EKS), Terraform and CI/CD. I build scalable web applications, secure authentication, microservices and cloud-native infrastructure, combining software engineering with financial analysis and business strategy in Agile teams."
   },
   "services": {
     "title": "Services",
@@ -103,7 +104,11 @@
     "design": {
       "title": "Design & Brand",
       "summary": "Brand strategy and visual identity.",
-      "details": ["Brand strategy", "Brand guidelines", "Visual identity"]
+      "details": [
+        "Brand strategy",
+        "Brand guidelines",
+        "Visual identity"
+      ]
     }
   },
   "contact": {
@@ -122,14 +127,16 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend Developer",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "All rights reserved"
   },
   "qualification": {
     "title": "Qualification",
     "subtitle": "My personal journey",
     "education": "Education",
-    "work": "Work"
+    "work": "Work",
+    "certifications": "Certifications",
+    "hackathons": "Hackathons & Projects"
   },
   "testimonial": {
     "title": "Testimonial",
@@ -188,6 +195,18 @@
     "weatherApp": {
       "title": "Weather App",
       "description": "Weather app built with Vue and API integration."
+    },
+    "sentinel": {
+      "title": "Sentinel",
+      "description": "Real-time distributed fraud detection with Spring Boot, C++, Kafka, Docker, Terraform and a React dashboard."
+    },
+    "containers": {
+      "title": "Containerized Microservices",
+      "description": "Python/Flask microservices with PostgreSQL, orchestrated with Docker Compose."
+    },
+    "kubernetes": {
+      "title": "Kubernetes & AWS EKS",
+      "description": "2048 app deployed on Minikube and AWS EKS with Ingress and a load balancer."
     }
   },
   "projectSection": {
@@ -203,5 +222,87 @@
     "subtitle": "Featured projects and recent work",
     "viewProject": "View project",
     "technologies": "Technologies"
+  },
+  "assistant": {
+    "title": "Robi · AI assistant",
+    "subtitle": "Ask me about Roberto",
+    "teaser": "👋 Hi! I'm Robi, Roberto's AI assistant. Want to know about his skills or projects?",
+    "greeting": "Hi! I'm Robi, Roberto's assistant. Ask me about his skills, studies or projects.",
+    "placeholder": "Ask something…",
+    "send": "Send",
+    "open": "Chat with the AI assistant",
+    "close": "Close chat",
+    "error": "Sorry, I can't answer right now. Please use the contact form."
+  },
+  "journey": {
+    "title": "From Finance to Cloud",
+    "subtitle": "My developer DNA",
+    "chartLabel": "Skill profile — how my background blends together",
+    "axes": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "cloud": "Cloud",
+      "devops": "DevOps",
+      "ai": "AI",
+      "finance": "Finance"
+    },
+    "steps": {
+      "finance": {
+        "title": "BSc Business Administration — Finance & Economics",
+        "text": "INACAP Chile. Financial analysis, economics and business thinking."
+      },
+      "frontend": {
+        "title": "Frontend Developer",
+        "text": "Nackademin and Onify: React, Vue, TypeScript and great UX."
+      },
+      "backend": {
+        "title": "Back-end Developer",
+        "text": "C#/.NET, Node.js, REST APIs, authentication and databases."
+      },
+      "cloud": {
+        "title": "Cloud Developer",
+        "text": "AWS, Docker, Kubernetes (EKS) and Terraform — cloud-native from day one."
+      }
+    },
+    "hint": "Tap a milestone to see how my skills grew · hover a point for details"
+  },
+  "business": {
+    "title": "Business & Risk Intelligence",
+    "subtitle": "The engineer who thinks like an executive",
+    "intro": "Trained as a Business Administration Engineer at INACAP, I bring a corporate lens to every technical decision: identifying risk early, controlling costs, understanding legal and tax frameworks and the international effects that shape a business.",
+    "items": {
+      "risk": {
+        "title": "Risk Detection",
+        "text": "Credit, operational and financial risk assessment to anticipate problems before they cost money."
+      },
+      "costs": {
+        "title": "Costs & Taxes",
+        "text": "Cost structures, budgeting, tax implications and profitability of every initiative."
+      },
+      "law": {
+        "title": "Legal & Regulatory",
+        "text": "Commercial law, operating regulations, permits and compliance with current regulations."
+      },
+      "trade": {
+        "title": "Imports & Exports",
+        "text": "International trade, free trade zones, customs and sourcing of international products."
+      },
+      "global": {
+        "title": "Global Knowledge",
+        "text": "Understanding of international markets, exchange rates and the global effects on local business."
+      },
+      "analysis": {
+        "title": "Financial Analysis",
+        "text": "Financial statements, KPIs, cash flow, NPV and IRR to measure real performance."
+      },
+      "evaluation": {
+        "title": "Project Evaluation",
+        "text": "Economic and financial feasibility studies with a long-term strategic view."
+      },
+      "decision": {
+        "title": "Decision Maker",
+        "text": "Data-driven, critical analysis that turns complex information into clear decisions."
+      }
+    }
   }
 }

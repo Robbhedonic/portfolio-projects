@@ -33,7 +33,6 @@
   "home": {
     "title": "سلام، میں Roberto Carcamo ہوں",
     "subtitle": "فل اسٹیک ڈویلپر",
-    "intro": "میں ایک پرجوش پیشہ ور ہوں جو اپنی مہارتوں کو استعمال کرنے اور متحرک ماحول میں سیکھتے رہنے کا موقع ڈھونڈ رہا ہوں۔",
     "contactMe": "رابطہ کریں",
     "cityIllustration": "شہر کی تصویر — خوابوں کی دنیا",
     "openInNewTab": "نئی ٹیب میں کھولیں"
@@ -76,7 +75,11 @@
     "design": {
       "title": "ڈیزائن اور برانڈ",
       "summary": "برانڈ کی حکمت عملی اور بصری شناخت۔",
-      "details": ["برانڈ کی حکمت عملی", "برانڈ گائیڈ لائنز", "بصری شناخت"]
+      "details": [
+        "برانڈ کی حکمت عملی",
+        "برانڈ گائیڈ لائنز",
+        "بصری شناخت"
+      ]
     }
   },
   "contact": {
@@ -95,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — فرنٹ اینڈ ڈویلپر",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "جملہ حقوق محفوظ ہیں"
   },
   "qualification": {

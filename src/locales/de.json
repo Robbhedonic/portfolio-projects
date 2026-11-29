@@ -33,7 +33,6 @@
   "home": {
     "title": "Hallo, ich bin Roberto Carcamo",
     "subtitle": "Fullstack-Entwickler",
-    "intro": "Ich bin ein motivierter Berufstätiger auf der Suche nach einer Gelegenheit, meine Fähigkeiten einzusetzen und in einem dynamischen Umfeld weiterzulernen.",
     "contactMe": "Kontakt",
     "cityIllustration": "Stadt-Illustration — Traumzustand",
     "openInNewTab": "In neuem Tab öffnen"
@@ -76,7 +75,11 @@
     "design": {
       "title": "Design & Marke",
       "summary": "Markenstrategie und visuelle Identität.",
-      "details": ["Markenstrategie", "Markenrichtlinien", "Visuelle Identität"]
+      "details": [
+        "Markenstrategie",
+        "Markenrichtlinien",
+        "Visuelle Identität"
+      ]
     }
   },
   "contact": {
@@ -95,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend-Entwickler",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Alle Rechte vorbehalten"
   },
   "qualification": {

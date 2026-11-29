@@ -33,7 +33,6 @@
   "home": {
     "title": "ሰላም፣ ኣነ Roberto Carcamo እየ",
     "subtitle": "Fullstack ገዲፊ",
-    "intro": "ኣነ ተነፋፊ ሰራሕተኛ እየ ንኽእለተይ ንምትግባር ከምኡውን ኣብ ህይወታዊ ኣካባቢ ንምቕጻል ኣገባብ ዝደልይ እየ።",
     "contactMe": "ርኸበኒ",
     "cityIllustration": "ከተማ ስእሊ — ናይ ህልም ኩነታት",
     "openInNewTab": "ኣብ ሓድሽ ታብ ክፈት"
@@ -67,12 +66,20 @@
     "business": {
       "title": "ንግዲ ኣስተዳዳሪን ምሕደራን",
       "summary": "ስትራተጂ፣ መሸጣ ከምኡውን ፋይናንሻዊ ትንተና ምኽሪ።",
-      "details": ["ማርኬቲንግ ከምኡውን መሸጣ", "ዕብየት ስትራተጂ ምኽሪ", "ፋይናንሻዊ ውጥን ከምኡውን ትንተና"]
+      "details": [
+        "ማርኬቲንግ ከምኡውን መሸጣ",
+        "ዕብየት ስትራተጂ ምኽሪ",
+        "ፋይናንሻዊ ውጥን ከምኡውን ትንተና"
+      ]
     },
     "design": {
       "title": "ዲዛይን ከምኡውን ብራንድ",
       "summary": "ብራንድ ስትራተጂ ከምኡውን ርእይቶ መለስያ።",
-      "details": ["ብራንድ ስትራተጂ", "ብራንድ መምርሒ", "ርእይቶ መለስያ"]
+      "details": [
+        "ብራንድ ስትራተጂ",
+        "ብራንድ መምርሒ",
+        "ርእይቶ መለስያ"
+      ]
     }
   },
   "contact": {
@@ -91,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend ገዲፊ",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "ኹሎም መሰላት ይሓልዉ"
   },
   "qualification": {

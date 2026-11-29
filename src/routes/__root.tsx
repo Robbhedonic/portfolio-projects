@@ -1,0 +1,172 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  Outlet,
+  Link,
+  createRootRouteWithContext,
+  useRouter,
+  HeadContent,
+  Scripts,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useEffect, type ReactNode } from "react";
+import { I18nProvider } from "../lib/i18n";
+import { useSite } from "../lib/site-context";
+import { SiteProvider } from "../lib/site";
+import { NavBar } from "../components/site/NavBar";
+import { Assistant } from "../components/site/Assistant";
+import { Interactions } from "../components/site/Interactions";
+import { VoltOrb } from "../components/site/VoltOrb";
+import { initAnalytics, trackPage } from "../lib/analytics";
+
+import appCss from "../styles.css?url";
+import { reportRuntimeError } from "../lib/runtime-error-reporting";
+
+function NotFoundComponent() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Go home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  console.error(error);
+  const router = useRouter();
+  useEffect(() => {
+    reportRuntimeError(error, { boundary: "tanstack_root_error_component" });
+  }, [error]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="max-w-md text-center">
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong on our end. You can try refreshing or head back home.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Try again
+          </button>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Go home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Roberto Carcamo — Fullstack Developer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Roberto Carcamo, fullstack developer: projects, skills, services and contact.",
+      },
+      { name: "author", content: "Roberto Carcamo" },
+      { property: "og:title", content: "Roberto Carcamo — Fullstack Developer" },
+      {
+        property: "og:description",
+        content:
+          "Portfolio of Roberto Carcamo, fullstack developer: projects, skills, services and contact.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap",
+      },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
+});
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <I18nProvider>
+        <SiteProvider>
+          <Layout />
+        </SiteProvider>
+      </I18nProvider>
+    </QueryClientProvider>
+  );
+}
+
+function Layout() {
+  const { settings } = useSite();
+  const router = useRouter();
+  useEffect(() => {
+    initAnalytics();
+    trackPage(router.state.location.href);
+    return router.subscribe("onResolved", (e) => trackPage(e.toLocation.href));
+  }, [router]);
+  return (
+    <div
+      className="flex min-h-screen flex-col bg-mesh"
+      style={settings.backgroundColor ? { backgroundColor: settings.backgroundColor } : undefined}
+    >
+      <NavBar />
+      <main className="relative z-[1] flex-1">
+        <Outlet />
+      </main>
+      <Assistant />
+      <Interactions />
+      <VoltOrb />
+    </div>
+  );
+}

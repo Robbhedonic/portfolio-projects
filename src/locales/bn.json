@@ -33,7 +33,6 @@
   "home": {
     "title": "হ্যালো, আমি Roberto Carcamo",
     "subtitle": "ফুলস্ট্যাক ডেভেলপার",
-    "intro": "আমি একজন অনুপ্রাণিত পেশাদার, যিনি গতিশীল পরিবেশে নিজের দক্ষতা প্রয়োগ এবং শেখা চালিয়ে যাওয়ার সুযোগ খুঁজছেন।",
     "contactMe": "যোগাযোগ করুন",
     "cityIllustration": "শহর চিত্র — স্বপ্নের জগৎ",
     "openInNewTab": "নতুন ট্যাবে খুলুন"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — ফ্রন্টএন্ড ডেভেলপার",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "সমস্ত অধিকার সংরক্ষিত"
   },
   "qualification": {

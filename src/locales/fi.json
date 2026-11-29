@@ -33,7 +33,6 @@
   "home": {
     "title": "Hei, olen Roberto Carcamo",
     "subtitle": "Fullstack-kehittäjä",
-    "intro": "Olen motivoitunut ammattilainen, joka etsii mahdollisuutta hyödyntää taitojani ja jatkaa oppimista dynaamisessa ympäristössä.",
     "contactMe": "Ota yhteyttä",
     "cityIllustration": "Kaupunki-kuvitus — Unelmien maa",
     "openInNewTab": "Avaa uudessa välilehdessä"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend-kehittäjä",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Kaikki oikeudet pidätetään"
   },
   "qualification": {

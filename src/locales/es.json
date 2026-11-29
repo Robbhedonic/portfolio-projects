@@ -50,11 +50,12 @@
   },
   "home": {
     "title": "Hola, soy Roberto Cárcamo",
-    "subtitle": "Desarrollador Fullstack",
-    "intro": "Soy un profesional motivado en busca de una oportunidad para aplicar mis habilidades y seguir aprendiendo en un entorno dinámico.",
+    "subtitle": "Desarrollador Full-Stack & Cloud Developer",
+    "intro": "Desarrollador Full-Stack y Cloud con una fuerte mentalidad open source, que construye software escalable, seguro y eficiente en costos. Entrego soluciones completas, desde interfaces en React y Vue hasta APIs en .NET y Node.js sobre AWS y Kubernetes, y evalúo cada sistema desde el riesgo, el costo y el valor para el negocio, respaldado por mi formación como Ingeniero en Administración de Empresas.",
     "contactMe": "Contáctame",
     "cityIllustration": "Ilustración Ciudad — Estado de los sueños",
-    "openInNewTab": "Abrir en nueva pestaña"
+    "openInNewTab": "Abrir en nueva pestaña",
+    "badge": "Full-Stack · Cloud · Finanzas"
   },
   "about": {
     "title": "Sobre mí",
@@ -66,7 +67,8 @@
     "viewCv": "Ver CV",
     "curriculumVitae": "Currículum Vitae",
     "downloadCv": "Descargar CV",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "fullProfile": "Desarrollador Full-Stack y Cloud junior con Licenciatura en Administración de Empresas (Finanzas y Economía). Experiencia en React, Vue.js, TypeScript, Node.js, C#/ASP.NET Core, Java/Spring Boot, APIs REST, PostgreSQL, AWS, Docker, Kubernetes (EKS), Terraform y CI/CD. Construyo aplicaciones web escalables, autenticación segura, microservicios e infraestructura cloud-native, combinando ingeniería de software con análisis financiero y estrategia de negocio en equipos ágiles."
   },
   "services": {
     "title": "Servicios",
@@ -94,7 +96,11 @@
     "design": {
       "title": "Diseño y Marca",
       "summary": "Estrategia de marca e identidad visual.",
-      "details": ["Estrategia de marca", "Manual de marca", "Identidad visual"]
+      "details": [
+        "Estrategia de marca",
+        "Manual de marca",
+        "Identidad visual"
+      ]
     }
   },
   "contact": {
@@ -113,14 +119,16 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Desarrollador Frontend",
+    "role": "Roberto C.C. — Desarrollador Full-Stack & Cloud · Finanzas y Economía",
     "rights": "Todos los derechos reservados"
   },
   "qualification": {
     "title": "Formación",
     "subtitle": "Mi trayectoria",
     "education": "Educación",
-    "work": "Experiencia"
+    "work": "Experiencia",
+    "certifications": "Certificaciones",
+    "hackathons": "Hackatones y Proyectos"
   },
   "testimonial": {
     "title": "Testimonios",
@@ -194,5 +202,87 @@
     "subtitle": "Proyectos destacados y trabajos recientes",
     "viewProject": "Ver proyecto",
     "technologies": "Tecnologias"
+  },
+  "assistant": {
+    "title": "Robi · Asistente IA",
+    "subtitle": "Pregúntame sobre Roberto",
+    "teaser": "👋 ¡Hola! Soy Robi, el asistente IA de Roberto. ¿Quieres saber de sus habilidades o proyectos?",
+    "greeting": "¡Hola! Soy Robi, el asistente de Roberto. Pregúntame por sus habilidades, estudios o proyectos.",
+    "placeholder": "Escribe una pregunta…",
+    "send": "Enviar",
+    "open": "Chatear con el asistente IA",
+    "close": "Cerrar chat",
+    "error": "Lo siento, ahora no puedo responder. Usa el formulario de contacto."
+  },
+  "journey": {
+    "title": "De las Finanzas a la Nube",
+    "subtitle": "Mi ADN de desarrollador",
+    "chartLabel": "Perfil de habilidades — cómo se combina mi trayectoria",
+    "axes": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "cloud": "Cloud",
+      "devops": "DevOps",
+      "ai": "IA",
+      "finance": "Finanzas"
+    },
+    "steps": {
+      "finance": {
+        "title": "Licenciatura en Administración de Empresas — Finanzas y Economía",
+        "text": "INACAP Chile. Análisis financiero, economía y visión de negocio."
+      },
+      "frontend": {
+        "title": "Desarrollador Frontend",
+        "text": "Nackademin y Onify: React, Vue, TypeScript y buena UX."
+      },
+      "backend": {
+        "title": "Desarrollador Back-end",
+        "text": "C#/.NET, Node.js, APIs REST, autenticación y bases de datos."
+      },
+      "cloud": {
+        "title": "Cloud Developer",
+        "text": "AWS, Docker, Kubernetes (EKS) y Terraform — cloud-native desde el primer día."
+      }
+    },
+    "hint": "Toca un hito para ver cómo crecieron mis habilidades · pasa sobre un punto para ver detalles"
+  },
+  "business": {
+    "title": "Inteligencia de Negocio y Riesgo",
+    "subtitle": "El ingeniero que piensa como ejecutivo",
+    "intro": "Formado como Ingeniero en Administración de Empresas en INACAP, aporto una visión corporativa a cada decisión técnica: detectar riesgos a tiempo, controlar costos y entender el marco legal, tributario y los efectos internacionales que mueven un negocio.",
+    "items": {
+      "risk": {
+        "title": "Detección de Riesgo",
+        "text": "Evaluación de riesgo crediticio, operacional y financiero para anticipar problemas antes de que cuesten dinero."
+      },
+      "costs": {
+        "title": "Costos e Impuestos",
+        "text": "Estructuras de costos, presupuestos, efectos tributarios y rentabilidad de cada iniciativa."
+      },
+      "law": {
+        "title": "Legal y Normativo",
+        "text": "Derecho comercial, reglamentos de funcionamiento, permisos y cumplimiento de la normativa vigente."
+      },
+      "trade": {
+        "title": "Importaciones y Exportaciones",
+        "text": "Comercio internacional, zonas francas, aduanas y atracción de productos internacionales."
+      },
+      "global": {
+        "title": "Conocimiento Global",
+        "text": "Comprensión de mercados internacionales, tipos de cambio y efectos globales en el negocio local."
+      },
+      "analysis": {
+        "title": "Análisis Financiero",
+        "text": "Estados financieros, KPIs, flujo de caja, VAN y TIR para medir el desempeño real."
+      },
+      "evaluation": {
+        "title": "Evaluación de Proyectos",
+        "text": "Estudios de viabilidad económica y financiera con visión estratégica a largo plazo."
+      },
+      "decision": {
+        "title": "Toma de Decisiones",
+        "text": "Análisis crítico basado en datos que convierte información compleja en decisiones claras."
+      }
+    }
   }
 }

@@ -33,7 +33,6 @@
   "home": {
     "title": "Hei, jeg er Roberto Carcamo",
     "subtitle": "Fullstack-utvikler",
-    "intro": "Jeg er en motivert fagperson som søker en mulighet til å bruke mine ferdigheter og fortsette å lære i et dynamisk miljø.",
     "contactMe": "Kontakt meg",
     "cityIllustration": "Byillustrasjon — Drømmeland",
     "openInNewTab": "Åpne i ny fane"
@@ -76,7 +75,11 @@
     "design": {
       "title": "Design og merkevare",
       "summary": "Merkevarestrategi og visuell identitet.",
-      "details": ["Merkevarestrategi", "Merkevarehåndbok", "Visuell identitet"]
+      "details": [
+        "Merkevarestrategi",
+        "Merkevarehåndbok",
+        "Visuell identitet"
+      ]
     }
   },
   "contact": {
@@ -95,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Frontend-utvikler",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Alle rettigheter reservert"
   },
   "qualification": {

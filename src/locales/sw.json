@@ -33,7 +33,6 @@
   "home": {
     "title": "Habari, mimi ni Roberto Carcamo",
     "subtitle": "Msanidi Fullstack",
-    "intro": "Mimi ni mtaalamu aliye na motisha anayetafuta fursa ya kutumia ujuzi wangu na kuendelea kujifunza katika mazingira yanayobadilika.",
     "contactMe": "Wasiliana nami",
     "cityIllustration": "Picha ya Jiji — Nchi ya Ndoto",
     "openInNewTab": "Fungua kwenye kichupo kipya"
@@ -99,7 +98,7 @@
   },
   "footer": {
     "company": "New Thinking Technology",
-    "role": "Roberto C.C. — Msanidi Frontend",
+    "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
     "rights": "Haki zote zimehifadhiwa"
   },
   "qualification": {

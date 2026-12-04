@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Lock, ShieldCheck, ShieldX } from "lucide-react";
 import { issueAccessChallenge, verifyAccessChallenge } from "@/lib/access-gate.functions";
 import { useI18n } from "@/lib/i18n";
+import { img } from "@/lib/assets";
 
 const TRUST_UNTIL_KEY = "human-gate-trust-until";
 const FINGERPRINT_KEY = "human-gate-fingerprint";
@@ -12,6 +13,16 @@ const CHALLENGE_TTL_MS = 5 * 60 * 1000;
 const MAX_FAILS_BEFORE_LONG_LOCK = 3;
 const MIN_HUMAN_SOLVE_MS = 1200;
 const SERVER_CALL_TIMEOUT_MS = 2500;
+const TRUST_DURATION_MS = 12 * 60 * 60 * 1000;
+
+const IMAGE_TARGET_ORDER = ["logo", "portrait", "jungle"] as const;
+type ImageChallengeId = (typeof IMAGE_TARGET_ORDER)[number];
+
+const IMAGE_CHALLENGES: Record<ImageChallengeId, { src: string; alt: string }> = {
+  logo: { src: img.logo, alt: "Logo" },
+  portrait: { src: img.portrait, alt: "Portrait" },
+  jungle: { src: img.jungle, alt: "Jungle" },
+};
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -36,6 +47,15 @@ function createLocalPuzzle() {
   }
   const product = left * right;
   return { prompt: `${product} / ${right}`, answer: left };
+}
+
+function shuffle<T>(items: readonly T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T | null> {
@@ -69,6 +89,11 @@ export function AccessGate({ children }: { children: ReactNode }) {
   const [fingerprint, setFingerprint] = useState("");
   const [localChallengeAnswer, setLocalChallengeAnswer] = useState<number | null>(null);
   const [localFails, setLocalFails] = useState(0);
+  const [mathPassed, setMathPassed] = useState(false);
+  const [imageChoices, setImageChoices] = useState<ImageChallengeId[]>(() =>
+    shuffle(IMAGE_TARGET_ORDER),
+  );
+  const [imageProgress, setImageProgress] = useState<ImageChallengeId[]>([]);
 
   const nowTick = useNowTick(lockUntil > Date.now() || challengeExpiresAt > Date.now());
   const remainingLock = Math.max(0, lockUntil - nowTick);
@@ -109,6 +134,9 @@ export function AccessGate({ children }: { children: ReactNode }) {
     setChallengeToken("");
     setChallengePrompt("");
     setLocalChallengeAnswer(null);
+    setMathPassed(false);
+    setImageProgress([]);
+    setImageChoices(shuffle(IMAGE_TARGET_ORDER));
     const res = await withTimeout(
       issueChallenge({ data: { fingerprint } }).catch(() => null),
       SERVER_CALL_TIMEOUT_MS,
@@ -169,9 +197,8 @@ export function AccessGate({ children }: { children: ReactNode }) {
         return;
       }
 
-      setLocalFails(0);
-      setUnlocked(true);
-      localStorage.setItem(TRUST_UNTIL_KEY, String(Date.now() + 12 * 60 * 60 * 1000));
+      setMathPassed(true);
+      setErrorText("");
       return;
     }
 
@@ -199,8 +226,8 @@ export function AccessGate({ children }: { children: ReactNode }) {
     }
 
     if (res.ok) {
-      setUnlocked(true);
-      localStorage.setItem(TRUST_UNTIL_KEY, String(res.trustedUntil));
+      setMathPassed(true);
+      setErrorText("");
       return;
     }
 
@@ -216,6 +243,33 @@ export function AccessGate({ children }: { children: ReactNode }) {
       void refreshChallenge();
     }
   }, [locked, unlocked, challengeExpiresAt]);
+
+  function applyVisualFailure() {
+    const nextFails = localFails + 1;
+    setLocalFails(nextFails);
+    setMathPassed(false);
+    setImageProgress([]);
+    setLockUntil(Date.now() + (nextFails >= MAX_FAILS_BEFORE_LONG_LOCK ? LONG_LOCK_MS : SHORT_LOCK_MS));
+    setErrorText(t("accessGate.tryAgain"));
+  }
+
+  function handleImagePick(id: ImageChallengeId) {
+    if (!mathPassed || locked || busy) return;
+
+    const expected = IMAGE_TARGET_ORDER[imageProgress.length];
+    if (id !== expected) {
+      applyVisualFailure();
+      return;
+    }
+
+    const nextProgress = [...imageProgress, id];
+    setImageProgress(nextProgress);
+    if (nextProgress.length === IMAGE_TARGET_ORDER.length) {
+      setLocalFails(0);
+      setUnlocked(true);
+      localStorage.setItem(TRUST_UNTIL_KEY, String(Date.now() + TRUST_DURATION_MS));
+    }
+  }
 
   if (unlocked) return <>{children}</>;
 
@@ -234,6 +288,9 @@ export function AccessGate({ children }: { children: ReactNode }) {
               <p className="text-sm text-slate-300">{t("accessGate.subtitle")}</p>
             </div>
           </div>
+          <p className="mb-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+            {t("accessGate.mustPassBoth")}
+          </p>
 
           {loading ? (
             <p className="text-sm text-slate-300">{t("accessGate.loading")}</p>
@@ -241,7 +298,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
             <form onSubmit={submit} className="space-y-4" noValidate>
               <div className="rounded-lg border border-white/10 bg-white/5 p-3">
                 <p className="text-xs uppercase tracking-wide text-slate-400">
-                  {t("accessGate.challenge")}
+                  {t("accessGate.challengeMath")}
                 </p>
                 <p className="mt-1 text-xl font-bold tracking-wide">
                   {hasChallenge
@@ -265,11 +322,41 @@ export function AccessGate({ children }: { children: ReactNode }) {
                   pattern="[0-9-]*"
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
-                  disabled={busy || locked}
+                  disabled={busy || locked || mathPassed}
                   className="w-full rounded-lg border border-white/20 bg-black/30 px-3 py-2 text-white outline-hidden ring-emerald-400/40 transition focus:ring-2"
                   placeholder={t("accessGate.placeholder")}
                 />
               </label>
+
+              {mathPassed && (
+                <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+                  {t("accessGate.mathPassed")}
+                </p>
+              )}
+
+              <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                <p className="text-xs uppercase tracking-wide text-slate-400">
+                  {t("accessGate.challengeVisual")}
+                </p>
+                <p className="mt-1 text-sm text-slate-200">{t("accessGate.imageInstruction")}</p>
+                <p className="mt-1 text-xs text-slate-400">
+                  {t("accessGate.imageProgress", { count: imageProgress.length, total: IMAGE_TARGET_ORDER.length })}
+                </p>
+
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {imageChoices.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => handleImagePick(id)}
+                      disabled={locked || busy || !mathPassed || imageProgress.includes(id)}
+                      className="overflow-hidden rounded-lg border border-white/20 bg-black/30 transition hover:border-emerald-400/60 disabled:cursor-not-allowed disabled:opacity-45"
+                    >
+                      <img src={IMAGE_CHALLENGES[id].src} alt={IMAGE_CHALLENGES[id].alt} className="h-16 w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               <label className="sr-only" aria-hidden="true">
                 Leave this field empty
@@ -294,7 +381,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  disabled={busy || locked || !answer.trim()}
+                  disabled={busy || locked || !answer.trim() || mathPassed}
                   className="flex-1 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {t("accessGate.verify")}

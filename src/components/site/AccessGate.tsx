@@ -12,7 +12,6 @@ const CHALLENGE_TTL_MS = 5 * 60 * 1000;
 const MAX_FAILS_BEFORE_LONG_LOCK = 3;
 const MIN_HUMAN_SOLVE_MS = 1200;
 const SERVER_CALL_TIMEOUT_MS = 2500;
-const TRUST_DURATION_MS = 12 * 60 * 60 * 1000;
 
 const VISUAL_POOL = [
   { id: "alpha", symbol: "▲", color: "from-rose-500 to-orange-400" },
@@ -31,10 +30,10 @@ function formatCountdown(ms: number) {
 }
 
 function getOrCreateFingerprint() {
-  const existing = localStorage.getItem(FINGERPRINT_KEY);
+  const existing = sessionStorage.getItem(FINGERPRINT_KEY);
   if (existing && existing.length >= 12) return existing;
   const created = `${crypto.randomUUID()}::${navigator.userAgent.slice(0, 40)}`;
-  localStorage.setItem(FINGERPRINT_KEY, created);
+  sessionStorage.setItem(FINGERPRINT_KEY, created);
   return created;
 }
 
@@ -113,18 +112,34 @@ export function AccessGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const trustUntil = Number(localStorage.getItem(TRUST_UNTIL_KEY) ?? "0");
-      if (trustUntil > Date.now()) {
-        setUnlocked(true);
-        setLoading(false);
-        return;
-      }
+      // Force challenge on each new page load.
       localStorage.removeItem(TRUST_UNTIL_KEY);
+      localStorage.removeItem(FINGERPRINT_KEY);
       setFingerprint(getOrCreateFingerprint());
     } catch {
       setFingerprint(`mem-${Math.random().toString(36).slice(2, 14)}`);
     }
     setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    const clearGateStorage = () => {
+      try {
+        localStorage.removeItem(TRUST_UNTIL_KEY);
+        localStorage.removeItem(FINGERPRINT_KEY);
+        sessionStorage.removeItem(FINGERPRINT_KEY);
+      } catch {
+        // Ignore storage access failures (private mode, browser policies).
+      }
+    };
+
+    window.addEventListener("pagehide", clearGateStorage);
+    window.addEventListener("beforeunload", clearGateStorage);
+
+    return () => {
+      window.removeEventListener("pagehide", clearGateStorage);
+      window.removeEventListener("beforeunload", clearGateStorage);
+    };
   }, []);
 
   useEffect(() => {
@@ -273,7 +288,6 @@ export function AccessGate({ children }: { children: ReactNode }) {
     if (nextProgress.length === visualChallenge.targetOrder.length) {
       setLocalFails(0);
       setUnlocked(true);
-      localStorage.setItem(TRUST_UNTIL_KEY, String(Date.now() + TRUST_DURATION_MS));
     }
   }
 

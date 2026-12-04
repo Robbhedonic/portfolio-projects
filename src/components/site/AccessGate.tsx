@@ -6,6 +6,12 @@ import { useI18n } from "@/lib/i18n";
 
 const TRUST_UNTIL_KEY = "human-gate-trust-until";
 const FINGERPRINT_KEY = "human-gate-fingerprint";
+const SHORT_LOCK_MS = 2 * 60 * 1000;
+const LONG_LOCK_MS = 5 * 60 * 1000;
+const CHALLENGE_TTL_MS = 5 * 60 * 1000;
+const MAX_FAILS_BEFORE_LONG_LOCK = 3;
+const MIN_HUMAN_SOLVE_MS = 1200;
+const SERVER_CALL_TIMEOUT_MS = 2500;
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -20,6 +26,28 @@ function getOrCreateFingerprint() {
   const created = `${crypto.randomUUID()}::${navigator.userAgent.slice(0, 40)}`;
   localStorage.setItem(FINGERPRINT_KEY, created);
   return created;
+}
+
+function createLocalPuzzle() {
+  const left = Math.floor(Math.random() * 18) + 2;
+  const right = Math.floor(Math.random() * 8) + 2;
+  if (Math.random() > 0.5) {
+    return { prompt: `${left} + ${right}`, answer: left + right };
+  }
+  const product = left * right;
+  return { prompt: `${product} / ${right}`, answer: left };
+}
+
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T | null> {
+  let timeoutId: ReturnType<typeof setTimeout> | null = null;
+  const timeoutPromise = new Promise<null>((resolve) => {
+    timeoutId = setTimeout(() => resolve(null), timeoutMs);
+  });
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
 }
 
 export function AccessGate({ children }: { children: ReactNode }) {
@@ -39,6 +67,8 @@ export function AccessGate({ children }: { children: ReactNode }) {
   const [lockUntil, setLockUntil] = useState(0);
   const [errorText, setErrorText] = useState("");
   const [fingerprint, setFingerprint] = useState("");
+  const [localChallengeAnswer, setLocalChallengeAnswer] = useState<number | null>(null);
+  const [localFails, setLocalFails] = useState(0);
 
   const nowTick = useNowTick(lockUntil > Date.now() || challengeExpiresAt > Date.now());
   const remainingLock = Math.max(0, lockUntil - nowTick);
@@ -78,11 +108,23 @@ export function AccessGate({ children }: { children: ReactNode }) {
     setErrorText("");
     setChallengeToken("");
     setChallengePrompt("");
-    const res = await issueChallenge({ data: { fingerprint } }).catch(() => null);
+    setLocalChallengeAnswer(null);
+    const res = await withTimeout(
+      issueChallenge({ data: { fingerprint } }).catch(() => null),
+      SERVER_CALL_TIMEOUT_MS,
+    );
     setBusy(false);
 
     if (!res) {
-      setErrorText(t("accessGate.networkError"));
+      // Fallback challenge keeps the gate usable even if server functions are blocked.
+      const local = createLocalPuzzle();
+      setChallengeToken(`local:${crypto.randomUUID()}`);
+      setChallengePrompt(local.prompt);
+      setLocalChallengeAnswer(local.answer);
+      setChallengeAt(Date.now());
+      setChallengeExpiresAt(Date.now() + CHALLENGE_TTL_MS);
+      setAnswer("");
+      setHoneypot("");
       return;
     }
 
@@ -96,6 +138,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
 
     setChallengeToken(res.token);
     setChallengePrompt(res.prompt);
+    setLocalChallengeAnswer(null);
     setChallengeAt(Date.now());
     setChallengeExpiresAt(res.expiresAt);
     setAnswer("");
@@ -106,18 +149,47 @@ export function AccessGate({ children }: { children: ReactNode }) {
     e.preventDefault();
     if (busy || locked || !hasChallenge || !answer.trim() || !fingerprint) return;
 
+    if (challengeToken.startsWith("local:")) {
+      const elapsedMs = Date.now() - challengeAt;
+      const parsed = Number.parseInt(answer.trim(), 10);
+
+      if (honeypot.trim() !== "" || elapsedMs < MIN_HUMAN_SOLVE_MS) {
+        const nextFails = localFails + 1;
+        setLocalFails(nextFails);
+        setLockUntil(Date.now() + (nextFails >= MAX_FAILS_BEFORE_LONG_LOCK ? LONG_LOCK_MS : SHORT_LOCK_MS));
+        setErrorText(t("accessGate.tryAgain"));
+        return;
+      }
+
+      if (localChallengeAnswer == null || !Number.isFinite(parsed) || parsed !== localChallengeAnswer) {
+        const nextFails = localFails + 1;
+        setLocalFails(nextFails);
+        setLockUntil(Date.now() + (nextFails >= MAX_FAILS_BEFORE_LONG_LOCK ? LONG_LOCK_MS : SHORT_LOCK_MS));
+        setErrorText(t("accessGate.tryAgain"));
+        return;
+      }
+
+      setLocalFails(0);
+      setUnlocked(true);
+      localStorage.setItem(TRUST_UNTIL_KEY, String(Date.now() + 12 * 60 * 60 * 1000));
+      return;
+    }
+
     setBusy(true);
     setErrorText("");
 
-    const res = await verifyChallenge({
-      data: {
-        token: challengeToken,
-        answer: answer.trim(),
-        elapsedMs: Date.now() - challengeAt,
-        honeypot,
-        fingerprint,
-      },
-    }).catch(() => null);
+    const res = await withTimeout(
+      verifyChallenge({
+        data: {
+          token: challengeToken,
+          answer: answer.trim(),
+          elapsedMs: Date.now() - challengeAt,
+          honeypot,
+          fingerprint,
+        },
+      }).catch(() => null),
+      SERVER_CALL_TIMEOUT_MS,
+    );
 
     setBusy(false);
 

@@ -44,6 +44,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
   const remainingLock = Math.max(0, lockUntil - nowTick);
   const remainingChallenge = Math.max(0, challengeExpiresAt - nowTick);
   const locked = remainingLock > 0;
+  const hasChallenge = challengeToken.length > 0 && challengePrompt.length > 0;
 
   const lockLabel = useMemo(() => {
     if (!locked) return "";
@@ -75,6 +76,8 @@ export function AccessGate({ children }: { children: ReactNode }) {
     if (!fingerprint) return;
     setBusy(true);
     setErrorText("");
+    setChallengeToken("");
+    setChallengePrompt("");
     const res = await issueChallenge({ data: { fingerprint } }).catch(() => null);
     setBusy(false);
 
@@ -85,6 +88,9 @@ export function AccessGate({ children }: { children: ReactNode }) {
 
     if (!res.ok) {
       setLockUntil(res.lockUntil ?? 0);
+      if ((res.lockUntil ?? 0) <= Date.now()) {
+        setErrorText(t("accessGate.tryAgain"));
+      }
       return;
     }
 
@@ -98,7 +104,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (busy || locked || !challengeToken || !answer.trim() || !fingerprint) return;
+    if (busy || locked || !hasChallenge || !answer.trim() || !fingerprint) return;
 
     setBusy(true);
     setErrorText("");
@@ -165,7 +171,13 @@ export function AccessGate({ children }: { children: ReactNode }) {
                 <p className="text-xs uppercase tracking-wide text-slate-400">
                   {t("accessGate.challenge")}
                 </p>
-                <p className="mt-1 text-xl font-bold tracking-wide">{challengePrompt}</p>
+                <p className="mt-1 text-xl font-bold tracking-wide">
+                  {hasChallenge
+                    ? challengePrompt
+                    : busy
+                      ? t("accessGate.loading")
+                      : t("accessGate.newChallenge")}
+                </p>
                 {remainingChallenge > 0 && (
                   <p className="mt-1 text-xs text-slate-400">
                     {t("accessGate.expires", { time: formatCountdown(remainingChallenge) })}

@@ -138,7 +138,7 @@
     "answer": "Your answer",
     "placeholder": "Type the result",
     "mathPassed": "Challenge 1 passed. Now complete the visual challenge.",
-    "imageInstruction": "Click the images in this order: Logo, Portrait, Jungle.",
+    "imageInstruction": "Click the random symbol cards in the order shown above.",
     "imageProgress": "Progress: {count}/{total}",
     "verify": "Verify",
     "newChallenge": "New challenge",

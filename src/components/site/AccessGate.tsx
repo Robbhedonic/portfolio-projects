@@ -3,7 +3,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { Lock, ShieldCheck, ShieldX } from "lucide-react";
 import { issueAccessChallenge, verifyAccessChallenge } from "@/lib/access-gate.functions";
 import { useI18n } from "@/lib/i18n";
-import { img } from "@/lib/assets";
 
 const TRUST_UNTIL_KEY = "human-gate-trust-until";
 const FINGERPRINT_KEY = "human-gate-fingerprint";
@@ -15,14 +14,14 @@ const MIN_HUMAN_SOLVE_MS = 1200;
 const SERVER_CALL_TIMEOUT_MS = 2500;
 const TRUST_DURATION_MS = 12 * 60 * 60 * 1000;
 
-const IMAGE_TARGET_ORDER = ["logo", "portrait", "jungle"] as const;
-type ImageChallengeId = (typeof IMAGE_TARGET_ORDER)[number];
-
-const IMAGE_CHALLENGES: Record<ImageChallengeId, { src: string; alt: string }> = {
-  logo: { src: img.logo, alt: "Logo" },
-  portrait: { src: img.portrait, alt: "Portrait" },
-  jungle: { src: img.jungle, alt: "Jungle" },
-};
+const VISUAL_POOL = [
+  { id: "alpha", symbol: "▲", color: "from-rose-500 to-orange-400" },
+  { id: "beta", symbol: "●", color: "from-emerald-500 to-lime-400" },
+  { id: "gamma", symbol: "◆", color: "from-sky-500 to-cyan-400" },
+  { id: "delta", symbol: "■", color: "from-violet-500 to-fuchsia-400" },
+  { id: "omega", symbol: "✦", color: "from-amber-500 to-yellow-300" },
+] as const;
+type VisualCard = (typeof VISUAL_POOL)[number];
 
 function formatCountdown(ms: number) {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -58,6 +57,14 @@ function shuffle<T>(items: readonly T[]): T[] {
   return arr;
 }
 
+function buildVisualChallenge() {
+  const picked = shuffle(VISUAL_POOL).slice(0, 3);
+  return {
+    choices: shuffle(picked),
+    targetOrder: shuffle(picked).map((c) => c.id),
+  };
+}
+
 async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T | null> {
   let timeoutId: ReturnType<typeof setTimeout> | null = null;
   const timeoutPromise = new Promise<null>((resolve) => {
@@ -90,10 +97,8 @@ export function AccessGate({ children }: { children: ReactNode }) {
   const [localChallengeAnswer, setLocalChallengeAnswer] = useState<number | null>(null);
   const [localFails, setLocalFails] = useState(0);
   const [mathPassed, setMathPassed] = useState(false);
-  const [imageChoices, setImageChoices] = useState<ImageChallengeId[]>(() =>
-    shuffle(IMAGE_TARGET_ORDER),
-  );
-  const [imageProgress, setImageProgress] = useState<ImageChallengeId[]>([]);
+  const [visualChallenge, setVisualChallenge] = useState(() => buildVisualChallenge());
+  const [imageProgress, setImageProgress] = useState<string[]>([]);
 
   const nowTick = useNowTick(lockUntil > Date.now() || challengeExpiresAt > Date.now());
   const remainingLock = Math.max(0, lockUntil - nowTick);
@@ -136,7 +141,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
     setLocalChallengeAnswer(null);
     setMathPassed(false);
     setImageProgress([]);
-    setImageChoices(shuffle(IMAGE_TARGET_ORDER));
+    setVisualChallenge(buildVisualChallenge());
     const res = await withTimeout(
       issueChallenge({ data: { fingerprint } }).catch(() => null),
       SERVER_CALL_TIMEOUT_MS,
@@ -249,14 +254,15 @@ export function AccessGate({ children }: { children: ReactNode }) {
     setLocalFails(nextFails);
     setMathPassed(false);
     setImageProgress([]);
+    setVisualChallenge(buildVisualChallenge());
     setLockUntil(Date.now() + (nextFails >= MAX_FAILS_BEFORE_LONG_LOCK ? LONG_LOCK_MS : SHORT_LOCK_MS));
     setErrorText(t("accessGate.tryAgain"));
   }
 
-  function handleImagePick(id: ImageChallengeId) {
+  function handleImagePick(id: string) {
     if (!mathPassed || locked || busy) return;
 
-    const expected = IMAGE_TARGET_ORDER[imageProgress.length];
+    const expected = visualChallenge.targetOrder[imageProgress.length];
     if (id !== expected) {
       applyVisualFailure();
       return;
@@ -264,7 +270,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
 
     const nextProgress = [...imageProgress, id];
     setImageProgress(nextProgress);
-    if (nextProgress.length === IMAGE_TARGET_ORDER.length) {
+    if (nextProgress.length === visualChallenge.targetOrder.length) {
       setLocalFails(0);
       setUnlocked(true);
       localStorage.setItem(TRUST_UNTIL_KEY, String(Date.now() + TRUST_DURATION_MS));
@@ -340,19 +346,33 @@ export function AccessGate({ children }: { children: ReactNode }) {
                 </p>
                 <p className="mt-1 text-sm text-slate-200">{t("accessGate.imageInstruction")}</p>
                 <p className="mt-1 text-xs text-slate-400">
-                  {t("accessGate.imageProgress", { count: imageProgress.length, total: IMAGE_TARGET_ORDER.length })}
+                  {t("accessGate.imageProgress", { count: imageProgress.length, total: visualChallenge.targetOrder.length })}
                 </p>
+                <div className="mt-2 flex gap-2 text-xs text-slate-300">
+                  {visualChallenge.targetOrder.map((id, idx) => {
+                    const card = visualChallenge.choices.find((c) => c.id === id);
+                    return (
+                      <span key={id} className="rounded-md border border-white/15 bg-white/5 px-2 py-1">
+                        {idx + 1}. {card?.symbol ?? "?"}
+                      </span>
+                    );
+                  })}
+                </div>
 
                 <div className="mt-3 grid grid-cols-3 gap-2">
-                  {imageChoices.map((id) => (
+                  {visualChallenge.choices.map((card) => (
                     <button
-                      key={id}
+                      key={card.id}
                       type="button"
-                      onClick={() => handleImagePick(id)}
-                      disabled={locked || busy || !mathPassed || imageProgress.includes(id)}
+                      onClick={() => handleImagePick(card.id)}
+                      disabled={locked || busy || !mathPassed || imageProgress.includes(card.id)}
                       className="overflow-hidden rounded-lg border border-white/20 bg-black/30 transition hover:border-emerald-400/60 disabled:cursor-not-allowed disabled:opacity-45"
                     >
-                      <img src={IMAGE_CHALLENGES[id].src} alt={IMAGE_CHALLENGES[id].alt} className="h-16 w-full object-cover" />
+                      <div
+                        className={`flex h-16 w-full items-center justify-center bg-gradient-to-br ${card.color} text-2xl font-black text-white`}
+                      >
+                        {card.symbol}
+                      </div>
                     </button>
                   ))}
                 </div>

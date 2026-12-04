@@ -130,7 +130,7 @@
     "answer": "Tu respuesta",
     "placeholder": "Escribe el resultado",
     "mathPassed": "Desafío 1 superado. Ahora completa el reto visual.",
-    "imageInstruction": "Haz clic en las imágenes en este orden: Logo, Retrato, Jungla.",
+    "imageInstruction": "Haz clic en las tarjetas de símbolos aleatorios en el orden mostrado arriba.",
     "imageProgress": "Progreso: {count}/{total}",
     "verify": "Verificar",
     "newChallenge": "Nuevo desafío",

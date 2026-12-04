@@ -14,6 +14,7 @@ import { useSite } from "../lib/site-context";
 import { SiteProvider } from "../lib/site";
 import { NavBar } from "../components/site/NavBar";
 import { Assistant } from "../components/site/Assistant";
+import { AccessGate } from "../components/site/AccessGate";
 import { Interactions } from "../components/site/Interactions";
 import { VoltOrb } from "../components/site/VoltOrb";
 import { initAnalytics, trackPage } from "../lib/analytics";
@@ -156,17 +157,19 @@ function Layout() {
     return router.subscribe("onResolved", (e) => trackPage(e.toLocation.href));
   }, [router]);
   return (
-    <div
-      className="flex min-h-screen flex-col bg-mesh"
-      style={settings.backgroundColor ? { backgroundColor: settings.backgroundColor } : undefined}
-    >
-      <NavBar />
-      <main className="relative z-[1] flex-1">
-        <Outlet />
-      </main>
-      <Assistant />
-      <Interactions />
-      <VoltOrb />
-    </div>
+    <AccessGate>
+      <div
+        className="flex min-h-screen flex-col bg-mesh"
+        style={settings.backgroundColor ? { backgroundColor: settings.backgroundColor } : undefined}
+      >
+        <NavBar />
+        <main className="relative z-[1] flex-1">
+          <Outlet />
+        </main>
+        <Assistant />
+        <Interactions />
+        <VoltOrb />
+      </div>
+    </AccessGate>
   );
 }

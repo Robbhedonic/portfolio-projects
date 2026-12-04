@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      portfolio_stats: {
+        Row: {
+          id: string
+          updated_at: string
+          visit_count: number
+        }
+        Insert: {
+          id: string
+          updated_at?: string
+          visit_count?: number
+        }
+        Update: {
+          id?: string
+          updated_at?: string
+          visit_count?: number
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           about_image_url: string | null
@@ -49,7 +67,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_portfolio_visits: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

@@ -96,11 +96,7 @@
     "design": {
       "title": "Diseño y Marca",
       "summary": "Estrategia de marca e identidad visual.",
-      "details": [
-        "Estrategia de marca",
-        "Manual de marca",
-        "Identidad visual"
-      ]
+      "details": ["Estrategia de marca", "Manual de marca", "Identidad visual"]
     }
   },
   "contact": {
@@ -120,7 +116,22 @@
   "footer": {
     "company": "New Thinking Technology",
     "role": "Roberto C.C. — Desarrollador Full-Stack & Cloud · Finanzas y Economía",
-    "rights": "Todos los derechos reservados"
+    "rights": "Todos los derechos reservados",
+    "visits": "{count} visitas al portafolio"
+  },
+  "accessGate": {
+    "title": "Control de seguridad",
+    "subtitle": "Verificación rápida anti-bot",
+    "loading": "Preparando desafío...",
+    "challenge": "Resuelve este desafío",
+    "expires": "Expira en {time}",
+    "answer": "Tu respuesta",
+    "placeholder": "Escribe el resultado",
+    "verify": "Verificar",
+    "newChallenge": "Nuevo desafío",
+    "tryAgain": "La verificación falló. Intenta de nuevo.",
+    "locked": "Demasiados intentos fallidos. Espera {time}",
+    "networkError": "No se pudo conectar al servidor de verificación. Intenta de nuevo."
   },
   "qualification": {
     "title": "Formación",

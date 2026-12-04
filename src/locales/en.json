@@ -104,11 +104,7 @@
     "design": {
       "title": "Design & Brand",
       "summary": "Brand strategy and visual identity.",
-      "details": [
-        "Brand strategy",
-        "Brand guidelines",
-        "Visual identity"
-      ]
+      "details": ["Brand strategy", "Brand guidelines", "Visual identity"]
     }
   },
   "contact": {
@@ -128,7 +124,22 @@
   "footer": {
     "company": "New Thinking Technology",
     "role": "Roberto C.C. — Full-Stack & Cloud Developer · Finance & Economics",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved",
+    "visits": "{count} portfolio visits"
+  },
+  "accessGate": {
+    "title": "Security checkpoint",
+    "subtitle": "Quick anti-bot verification",
+    "loading": "Preparing challenge...",
+    "challenge": "Solve this challenge",
+    "expires": "Expires in {time}",
+    "answer": "Your answer",
+    "placeholder": "Type the result",
+    "verify": "Verify",
+    "newChallenge": "New challenge",
+    "tryAgain": "Verification failed. Try again.",
+    "locked": "Too many failed attempts. Wait {time}",
+    "networkError": "Cannot reach verification server. Try again."
   },
   "qualification": {
     "title": "Qualification",
